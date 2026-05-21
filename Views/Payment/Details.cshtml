@@ -1,0 +1,34 @@
+﻿@model CavelandRestaurant.Models.Payment
+
+@{
+    ViewData["Title"] = "Payment Details";
+    Layout = "_Layout";
+}
+
+<h2>Payment Details</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Customer</th>
+        <td>@Model.CustomerName</td>
+    </tr>
+
+    <tr>
+        <th>Method</th>
+        <td>@Model.PaymentMethod</td>
+    </tr>
+
+    <tr>
+        <th>Amount</th>
+        <td>@Model.Amount</td>
+    </tr>
+    <tr>
+        <th>Transaction No</th>
+        <td>@Model.TransactionNumber</td>
+    </tr>
+
+    <tr>
+        <th>Remarks</th>
+        <td>@Model.Remarks</td>
+    </tr>
+</table>

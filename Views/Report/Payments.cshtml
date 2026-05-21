@@ -1,0 +1,36 @@
+﻿@model List<CavelandRestaurant.Models.Reports.PaymentReport>
+
+@{
+    ViewData["Title"] = "Payments";
+
+    Layout = "_HomeLayout";
+
+}
+
+<h2 class="mb-3">Payment Report</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Payment Id</th>
+            <th>Bill Id</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PaymentId</td>
+                <td>@item.BillId</td>
+                <td>@item.PaymentMethod</td>
+                <td>@item.Amount</td>
+                <td>@item.PaymentStatus</td>
+                <td>@item.PaymentDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

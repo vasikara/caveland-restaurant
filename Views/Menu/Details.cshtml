@@ -1,0 +1,26 @@
+﻿@model CavelandRestaurant.Models.Menu
+
+@{
+    ViewData["Title"] = "Menu Details";
+
+    Layout = "_HomeLayout";
+}
+
+<div class="container mt-4">
+    <h2>Menu Details</h2>
+
+    <div class="card shadow">
+        <img src="@Model.ImagePath" class="card-img-top" style="height:250px;object-fit:cover" />
+
+        <div class="card-body">
+            <h4>@Model.ItemName</h4>
+            <p><b>Category:</b> @Model.Category</p>
+            <p><b>Description:</b> @Model.Description</p>
+            <p><b>Price:</b> ₹@Model.Price</p>
+            <p><b>Status:</b> @(Model.IsAvailable ? "Available" : "Unavailable")</p>
+
+            <a asp-action="Edit" asp-route-id="@Model.MenuId" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back</a>
+        </div>
+    </div>
+</div>

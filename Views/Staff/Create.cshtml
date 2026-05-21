@@ -1,0 +1,32 @@
+﻿@model CavelandRestaurant.Models.Staff
+@{
+    ViewData["Title"] = "Staff Create";
+
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<div class="container mt-3">
+    <h2>Add Staff</h2>
+
+    <form asp-action="Create" method="post">
+        <input asp-for="FullName" class="form-control mb-2" placeholder="Full Name" required/>
+        <input asp-for="Email" class="form-control mb-2" placeholder="Email" required/>
+        <input asp-for="Phone" class="form-control mb-2" placeholder="Phone" required/>
+        <select asp-for="Role" class="form-control mb-2"  required>
+            <option >Manager</option>
+            <option >Chef</option>
+            <option >Cashier</option>
+            <option >Waiter</option>
+        </select>
+        <input asp-for="Salary" class="form-control mb-2" placeholder="Salary" required />
+        <input asp-for="JoiningDate" type="date" class="form-control mb-2" required/>
+
+        <select asp-for="Status" class="form-control mb-3" placeholder="Status">
+            <option>Active</option>
+            <option>Inactive</option>
+        </select>
+
+        <button class="btn btn-success">Save</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>

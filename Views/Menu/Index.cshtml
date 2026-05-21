@@ -1,0 +1,55 @@
+﻿@model IEnumerable<CavelandRestaurant.Models.Menu>
+
+@{
+    ViewData["Title"] = "Customer Index";
+
+    Layout = "_HomeLayout";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 ">
+        <h2 class="mb-0 text-nowrap">Menu List</h2>
+
+        <div class="text-center mb-4">
+            <a asp-action="Create" class="btn btn-success btn-sm px-3 mb-3">➕ Add New Menu</a>
+       </div>
+       
+        
+    </div> 
+    <br />
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">No menu items available</div>
+    }
+    else
+    {
+        <div class="row ">
+            @foreach (var item in Model)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow">
+                        <img src="@item.ImagePath" class="card-img-top" style="height:200px;object-fit:cover" />
+
+                        <div class="card-body">
+                            <h5>@item.ItemName</h5>
+                            <p class="text-muted">@item.Category</p>
+                            <p>@item.Description</p>
+                            <p>@item.IsAvailable</p>
+                            <h6 class="text-success">₹ @item.Price</h6>
+                        </div>
+
+                        <div class="card-footer text-center">
+                            <a asp-action="Details" asp-route-id="@item.MenuId" class="btn btn-info btn-sm">View</a>
+                            <br />
+                            <a asp-action="Edit" asp-route-id="@item.MenuId" class="btn btn-warning btn-sm">Edit</a>
+                                <br />
+                            <a asp-action="Delete" asp-route-id="@item.MenuId"
+                               onclick="return confirm('Are you sure?')"
+                               class="btn btn-danger btn-sm">Delete</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

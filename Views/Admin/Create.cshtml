@@ -1,0 +1,52 @@
+﻿@model CavelandRestaurant.Models.Admin
+@{
+    ViewData["Title"] = "Register Admin";
+    Layout = "_Layout";
+}
+ 
+<h2>Create Admin</h2>
+
+<form asp-action="Create" method="post">
+    <div>
+        <label>Full Name</label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Password</label>
+        <div style="position:relative">
+            <input asp-for="PasswordHash" type="password" class="form-control" id="pwd" />
+            <span onclick="togglePwd()" style="position:absolute;right:10px;top:10px;cursor:pointer">👁</span>
+        </div>
+        <span asp-validation-for="PasswordHash" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Role</label>
+        <input asp-for="Role" class="form-control" />
+        <span asp-validation-for="Role" class="text-danger"></span>
+    </div>
+
+    <div>
+        <label>Phone</label>
+        <input asp-for="Phone" class="form-control" />
+        <span asp-validation-for="Phone" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-success mt-2">Save</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">Back</a>
+</form>
+
+<script>
+    function togglePwd() {
+        var p = document.getElementById("pwd");
+        p.type = p.type === "password" ? "text" : "password";
+    }
+</script>

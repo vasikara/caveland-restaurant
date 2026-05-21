@@ -1,0 +1,48 @@
+﻿@model CavelandRestaurant.Models.Customer
+@{
+    ViewData["Title"] = "Register Customer";
+
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <h3 class="text-center mb-3">Customer Register</h3>
+
+            <form asp-action="Register" method="post">
+                <input asp-for="FullName" class="form-control mb-2" placeholder="Full Name" />
+                <span asp-validation-for="FullName" class="text-danger"></span>
+
+                <input asp-for="Email" class="form-control mb-2" placeholder="Email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+
+                <input asp-for="PasswordHash" type="password" class="form-control mb-2" placeholder="Password" />
+                <span asp-validation-for="PasswordHash" class="text-danger"></span>
+
+                <input asp-for="Phone" class="form-control mb-2" placeholder="Phone" />
+
+                <textarea asp-for="Address" class="form-control mb-2" placeholder="Address"></textarea>
+
+                <select asp-for="Status" class="form-control mb-2">
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                </select>
+
+                <button class="btn btn-primary w-100">Register</button>
+
+                <p class="text-center mt-3">
+                    Already have an account?
+                    <a asp-action="Login">Login</a>
+                </p>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">@ViewBag.Error</div>
+}

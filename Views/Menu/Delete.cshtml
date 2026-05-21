@@ -1,0 +1,21 @@
+﻿@model CavelandRestaurant.Models.Menu
+
+@{
+    ViewData["Title"] = " Delete Menu ";
+
+    Layout = "_HomeLayout";
+}
+
+<div class="container mt-4">
+    <h2>Delete Menu</h2>
+
+    <div class="alert alert-danger">
+        Are you sure you want to delete <b>@Model.ItemName</b>?
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="MenuId" />
+        <button class="btn btn-danger">Yes, Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

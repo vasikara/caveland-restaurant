@@ -1,0 +1,41 @@
+﻿@model IEnumerable<CavelandRestaurant.Models.Payment>
+
+@{
+    ViewData["Title"] = "Index Payment";
+    Layout = "_Layout";
+}
+
+<h2>Payment List</h2>
+
+<a asp-action="Create" class="btn btn-primary">Add Payment</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Customer</th>
+            <th>Method</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CustomerName</td>
+                <td>@item.PaymentMethod</td>
+                <td>@item.Amount</td>
+                <td>@item.PaymentDate</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.PaymentId" class="btn btn-info btn-sm">Details</a>
+                    <br />
+                    <a asp-action="Edit" asp-route-id="@item.PaymentId" class="btn btn-warning btn-sm">Edit</a>
+                    <br />
+                    <a asp-action="Delete" asp-route-id="@item.PaymentId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+         }
+    </tbody>
+</table>

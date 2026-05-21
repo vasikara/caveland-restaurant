@@ -1,0 +1,56 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h2 class="mb-4">Welcome, @Context.Session.GetString("AdminName")</h2>
+
+<div class="dashboard-grid">
+
+    <a asp-action="Menu" class="dashboard-card">
+        <h3>🍽 Menu</h3>
+        <p>Manage food items</p>
+    </a>
+    <a asp-controller="TableReservation" asp-action="Index" class="dashboard-card">
+        <h3>🪑 Table Reservation</h3>
+        <p>Manage food items</p>
+    </a>
+
+    <a asp-action="Orders" class="dashboard-card">
+        <h3>🧾 Orders</h3>
+        <p>View & manage orders</p>
+    </a>
+
+    <a asp-action="Billing" class="dashboard-card">
+        <h3>💵 Billing</h3>
+        <p>Generate bills</p>
+    </a>
+
+    <a asp-action="Payment" class="dashboard-card">
+        <h3>💳 Payments</h3>
+        <p>Track payments</p>
+    </a>
+    <a asp-action="Feedback" class="dashboard-card">
+        <h3>💬 Feedback</h3>
+        <p> Customer Feedback</p>
+    </a>
+
+    <a asp-action="Staff" class="dashboard-card">
+        <h3>👨‍🍳 Staff</h3>
+        <p>Staff Details</p>
+    </a>
+    <a asp-action="Reports" class="dashboard-card">
+        <h3>📊 Reports</h3>
+        <p>Sales & reports</p>
+    </a>
+
+    <a asp-action="Index" class="dashboard-card">
+        <h3>👤 Admins</h3>
+        <p>Manage admin users</p>
+    </a>
+    <a asp-action="Index" class="dashboard-card">
+        <h3>👤 Customer</h3>
+        <p>Manage Customer Details</p>
+    </a>
+
+</div>

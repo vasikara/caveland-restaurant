@@ -1,0 +1,23 @@
+﻿@model CavelandRestaurant.Models.Customer
+@{
+    ViewData["Title"] = "Create Customer";
+
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<h3>Add Customer</h3>
+
+<form asp-action="Create" method="post">
+    <input asp-for="FullName" class="form-control mb-2" placeholder="Name" />
+    <input asp-for="Email" class="form-control mb-2" placeholder="Email" />
+    <input asp-for="PasswordHash" type="password" class="form-control mb-2" placeholder="Password" />
+    <input asp-for="Phone" class="form-control mb-2" placeholder="Phone" />
+    <textarea asp-for="Address" class="form-control mb-2" placeholder="Address"></textarea>
+
+    <select asp-for="Status" class="form-control mb-2">
+        <option>Active</option>
+        <option>Inactive</option>
+    </select>
+
+    <button class="btn btn-success">Save</button>
+</form>

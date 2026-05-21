@@ -1,0 +1,18 @@
+﻿@model CavelandRestaurant.Models.Staff
+@{
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2>Delete Confirmation</h2>
+
+    <div class="alert alert-danger">
+        Are you sure you want to delete <strong>@Model.FullName</strong>?
+    </div>
+
+    <form asp-action="Delete" method="post">
+        <input type="hidden" asp-for="StaffId" />
+        <button class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

@@ -1,0 +1,108 @@
+﻿@{
+    ViewData["Title"] = "Reports";
+    Layout = "_Layout";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4 text-center">Reports Dashboard</h2>
+
+    <div class="row g-3">
+
+        <!-- Customer Report -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Customer Report</h5>
+                    <p class="card-text">Export all customers</p>
+
+                    <a asp-controller="Report"
+                       asp-action="ExportCustomersExcel"
+                       class="btn btn-success btn-sm w-75">
+                        Export Pdf
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Report -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Order Report</h5>
+                    <p class="card-text">Export all orders</p>
+
+                    <a asp-controller="Report"
+                       asp-action="ExportOrdersExcel"
+                       class="btn btn-primary btn-sm w-75">
+                        Export Pdf
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Billing Report -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Billing Report</h5>
+                    <p class="card-text">Export billing details</p>
+
+                    <a asp-controller="Report"
+                       asp-action="ExportBillingExcel"
+                       class="btn btn-warning btn-sm w-75">
+                        Export Pdf
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reservation Report -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Table Reservations</h5>
+                    <p class="card-text">Export reservations</p>
+
+                    <a asp-controller="Report"
+                       asp-action="ExportReservationsExcel"
+                       class="btn btn-info btn-sm w-75">
+                        Export Pdf
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Report -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Customer Feedback</h5>
+                    <p class="card-text">Export feedback</p>
+
+                    <a asp-controller="Report"
+                       asp-action="ExportFeedbackExcel"
+                       class="btn btn-secondary btn-sm w-75">
+                        Export Pdf
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Staff Report -->
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <h5 class="card-title">Staff Details</h5>
+                    <p class="card-text">Export staff list</p>
+
+                    <a asp-controller="Report"
+                       asp-action="ExportStaffExcel"
+                       class="btn btn-dark btn-sm w-75 center">
+                        Export Pdf
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

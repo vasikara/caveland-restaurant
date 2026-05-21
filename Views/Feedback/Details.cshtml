@@ -1,0 +1,20 @@
+﻿@model CavelandRestaurant.Models.Feedback
+
+@{
+    ViewData["Title"] = "Feedback Details";
+}
+
+<div class="container mt-4">
+    <h3>Feedback Details</h3>
+
+    <table class="table table-bordered">
+        <tr><th>Name</th><td>@Model.CustomerName</td></tr>
+        <tr><th>Email</th><td>@Model.Email</td></tr>
+        <tr><th>Rating</th><td>@Model.Rating</td></tr>
+        <tr><th>Comments</th><td>@Model.Comments</td></tr>
+        <tr><th>Status</th><td>@Model.Status</td></tr>
+        <tr><th>Date</th><td>@Model.CreatedDate</td></tr>
+    </table>
+
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</div>

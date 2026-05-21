@@ -1,0 +1,50 @@
+﻿@model IEnumerable<CavelandRestaurant.Models.Admin>
+
+@{
+    ViewData["Title"] = "Admin";
+
+    Layout = "_HomeLayout";
+}
+
+<h2>Admin List</h2>
+@* 
+<a asp-controller="Admin" asp-action="Create" class="btn btn-primary">Add New Admin</a> *@
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Phone</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.Any())
+        {
+            foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.FullName</td>
+                    <td>@item.Email</td>
+                    <td>@item.Role</td>
+                    <td>@item.Phone</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.AdminId">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.AdminId">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.AdminId">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-danger">
+                    No Admin Records Found
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

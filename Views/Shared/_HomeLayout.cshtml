@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Caveland Restaurant</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+        }
+
+        nav {
+            background-color: #2c3e50;
+            padding: 10px 0;
+        }
+
+            nav .navbar-brand {
+                color: #ecf0f1 !important;
+                font-weight: bold;
+                font-size: 1.5rem;
+            }
+
+            nav a.nav-link {
+                color: #ecf0f1 !important;
+                margin-right: 15px;
+                transition: color 0.3s;
+            }
+
+                nav a.nav-link:hover {
+                    color: #f39c12 !important;
+                }
+
+        footer {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px 0;
+            text-align: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+        }
+
+        .container-main {
+            margin-top: 40px;
+            margin-bottom: 80px;
+        }
+
+        .btn-custom {
+            background-color: #f39c12;
+            color: white;
+            border: none;
+        }
+
+            .btn-custom:hover {
+                background-color: #e67e22;
+            }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-controller="Dashboard" asp-action="Index">🍽 Caveland Restaurant</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        @* <li class="nav-item"><a class="nav-link" asp-controller="Dashboard" asp-action="Index">Dashboard</a></li> *@
+                        <li class="nav-item"><a class="nav-link" asp-controller="Menu" asp-action="CustomerMenu">Menu</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="TableReservation" asp-action="Index">Table</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Order" asp-action="Index">Orders</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Billing" asp-action="Index">Billing</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Payment" asp-action="Index">Payment</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Feedback" asp-action="Index">Feedback</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Staff" asp-action="Index">Staff</a></li>
+                        <li class="nav-item"><a class="nav-link" asp-controller="Report" asp-action="Index">Report</a></li>
+                        <li class="nav-item"><a class="nav-link text-danger" asp-controller="Admin" asp-action="Logout">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container container-main">
+        @RenderBody()
+    </main>
+
+    <footer>
+        <p>© @DateTime.Now.Year Caveland Restaurant | All Rights Reserved</p>
+
+        <p class="mb-2">
+            <i class="fa fa-phone"></i> +91 98765 43210 |
+            <i class="fa fa-envelope"></i> cavelandrestaurant@gmail.com
+        </p>
+
+        <!-- Social Icons -->
+        <div>
+            <a href="#"><i class="fab fa-facebook fa-lg"></i></a>
+            <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+            <a href="#"><i class="fab fa-twitter fa-lg"></i></a>
+            <a href="#"><i class="fab fa-linkedin fa-lg"></i></a>
+        </div>
+
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

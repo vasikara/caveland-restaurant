@@ -1,0 +1,38 @@
+﻿@model List<CavelandRestaurant.Models.Reports.MonthlySalesReport>
+
+@{
+    ViewData["Title"] = "Monthly Sales";
+
+    Layout = "_HomeLayout";
+}
+
+<h2 class="mb-3">Monthly Sales Report</h2>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="number" name="year" class="form-control" placeholder="Enter Year" />
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Month</th>
+            <th>Total Orders</th>
+            <th>Total Revenue</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MonthName</td>
+                <td>@item.TotalOrders</td>
+                <td>@item.TotalRevenue</td>
+            </tr>
+        }
+    </tbody>
+</table>

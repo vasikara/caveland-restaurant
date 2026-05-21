@@ -1,0 +1,32 @@
+﻿@model CavelandRestaurant.Models.Payment
+
+@{
+    ViewData["Title"] = "Delete Payment";
+    Layout = "_Layout";
+}
+
+<h2>Delete Payment</h2>
+
+<h4>Are you sure want to delete this payment?</h4>
+
+<form asp-action="DeleteConfirmed" method="post">
+
+    <input type="hidden" asp-for="PaymentId" />
+
+    <table class="table table-bordered">
+        <tr>
+            <th>Customer</th>
+            <td>@Model.CustomerName</td>
+        </tr>
+
+        <tr>
+            <th>Amount</th>
+            <td>@Model.Amount</td>
+        </tr>
+    </table>
+
+    <button type="submit" class="btn btn-danger">Delete</button>
+
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+
+</form>

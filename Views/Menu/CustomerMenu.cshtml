@@ -1,0 +1,53 @@
+﻿@model IEnumerable<CavelandRestaurant.Models.Menu>
+
+@{
+    ViewData["Title"] = "Customer Menu";
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">🍽️ Our Menu </h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center">
+            No menu items available right now
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var item in Model)
+            {
+                if (item.IsAvailable)
+                {
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100 shadow-sm">
+                            <img src="@item.ImagePath"
+                                 class="card-img-top"
+                                 style="height:200px;object-fit:cover" />
+
+                            <div class="card-body ">
+                                <h5 class="card-title" style="font-weight: bold;">@item.ItemName</h5>
+                                <p class="text-muted" style="font-style:italic; font-weight: bold;">@item.Category</p>
+                                <p class="small" style="font-size: larger; font-weight: bold;">@item.Description</p>
+
+                                <h6 class="text-success mb-3" style="font-size: larger; font-weight: bold;">
+                                    ₹ @item.Price
+                                </h6> 
+
+                                <!-- ORDER NOW BUTTON -->
+                                <a asp-controller="Order"
+                                   asp-action="Create"
+                                   asp-route-menuId="@item.MenuId"
+                                   class="btn btn-success w-100">
+                                    🛒 Order Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    }
+</div>

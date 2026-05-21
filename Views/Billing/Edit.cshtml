@@ -1,0 +1,72 @@
+﻿@model CavelandRestaurant.Models.Billing
+
+@{
+    ViewData["Title"] = "Order";
+
+    Layout = "_Layout";
+}
+
+@{
+<div class="alert alert-danger">
+    @ViewBag.Error
+</div>
+}
+
+<h2>Edit Bill</h2>
+
+<form asp-action="Edit" method="post">
+    
+   @Html.HiddenFor(model => model.BillId)
+
+    <div class="mb-3">
+        <label>Order Id</label>
+        <input asp-for="OrderId" class="form-control" id="total" onkeyup="calculate()" />
+    </div>
+    <div class="mb-3">
+        <label>Customer Name</label>
+        <input asp-for="CustomerName" class="form-control" id="total" onkeyup="calculate()" />
+    </div>
+    <div class="mb-3">
+        <label>Total Amount</label>
+        <input asp-for="TotalAmount" class="form-control" id="total" onkeyup="calculate()" />
+    </div>
+
+    <div class="mb-3">
+        <label>Tax</label>
+        <input asp-for="Tax" class="form-control" id="tax" onkeyup="calculate()" />
+    </div>
+
+    <div class="mb-3">
+        <label>Grand Total</label>
+        <input asp-for="GrandTotal" class="form-control" id="grandTotal" readonly />
+    </div>
+
+    <div class="mb-3">
+        <label>Payment Mode</label>
+        <select asp-for="PaymentMode" class="form-control">
+            <option>Cash</option>
+            <option>Card</option>
+            <option>UPI</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Payment Status</label>
+        <select asp-for="PaymentStatus" class="form-control">
+            <option>Paid</option>
+            <option>Pending</option>
+        </select>
+    </div>
+
+    
+    <button type="submit" class="btn btn-primary">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
+
+<script>
+    function calculate() {
+        var total = parseFloat(document.getElementById("total").value) || 0;
+        var tax = parseFloat(document.getElementById("tax").value) || 0;
+        document.getElementById("grandTotal").value = total + tax;
+    }
+</script>

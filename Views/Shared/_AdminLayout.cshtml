@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Caveland Restaurant</title>
+
+    <link href="~/css/site.css" rel="stylesheet" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header class="admin-header">
+        <div class="logo">
+            <h1>🍽 Caveland Restaurant</h1>
+        </div>
+
+        <div class="top-links">
+            <span>Welcome, @Context.Session.GetString("AdminName")</span>
+            <a asp-controller="Admin" asp-action="Logout">Logout</a>
+        </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+    <div class="admin-container">
+
+        <!-- ===== SIDEBAR ===== -->
+        <aside class="sidebar">
+            <ul>
+                <li>
+                    <a asp-controller="Menu" asp-action="Index">🍽 Menu Management</a>
+                </li>  
+                <li>
+                <li>
+                    <a asp-controller="TableReservation" asp-action="Index">🪑 Table Reservation</a>
+                </li>
+                <li>
+                    <a asp-controller="Order" asp-action="Index">🧾 Orders</a>
+                </li>
+                <li>
+                    <a asp-controller="Billing" asp-action="Index">💵 Billing</a>
+                </li>
+                <li>
+                    <a asp-controller="Payment" asp-action="Index">💳 Payments</a>
+                </li>
+                <li>
+                <li>
+                    <a asp-controller="Feedback" asp-action="Index">💬 Feedback</a>
+                </li>
+                <li>
+                <li>
+                    <a asp-controller="Staff" asp-action="Index">👨‍🍳 Staff</a>
+                </li>
+                <li>
+                    <a asp-controller="Report" asp-action="Index">📊 Report</a>
+                </li>
+                <li>
+                    <a asp-controller="Admin" asp-action="Index">👤 Admins</a>
+                </li>
+
+                <li>
+                    <a asp-controller="Customer" asp-action="Index"> 👤 Customer</a>
+                </li>
+
+            </ul>
+        </aside>
+
+        <!-- ===== CONTENT ===== -->
+        <main class="content">
+            @RenderBody()
+        </main>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="admin-footer">
+        <p>© 2026 Caveland Restaurant | Phone: 9876543210</p>
+    </footer>
+
+</body>
+</html>

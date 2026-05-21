@@ -1,0 +1,48 @@
+﻿@model List<CavelandRestaurant.Models.Reports.CustomRangeReport>
+
+@{
+    ViewData["Title"] = "Custom Date";
+
+    Layout = "_HomeLayout";
+
+}
+
+<h2 class="mb-3">Custom Date Range Report</h2>
+
+<form method="get" class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="date" name="fromDate" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <input type="date" name="toDate" class="form-control" />
+    </div>
+    <div class="col-md-2">
+        <button class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Order Id</th>
+            <th>Date</th>
+            <th>Customer</th>
+            <th>Amount</th>
+            <th>Payment</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.OrderId</td>
+                <td>@item.OrderDate.ToShortDateString()</td>
+                <td>@item.CustomerName</td>
+                <td>@item.GrandTotal</td>
+                <td>@item.PaymentMethod</td>
+                <td>@item.PaymentStatus</td>
+            </tr>
+        }
+    </tbody>
+</table>

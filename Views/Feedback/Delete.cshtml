@@ -1,0 +1,19 @@
+﻿@model CavelandRestaurant.Models.Feedback
+
+@{
+    ViewData["Title"] = "Delete Feedback";
+}
+
+<div class="container mt-4">
+    <h3>Delete Feedback</h3>
+
+    <div class="alert alert-danger">
+        Are you sure you want to delete this feedback?
+    </div>
+
+    <form asp-action="DeleteConfirmed" method="post">
+        <input type="hidden" asp-for="FeedbackId" />
+        <button class="btn btn-danger">Delete</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>

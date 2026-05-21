@@ -1,0 +1,46 @@
+﻿@model CavelandRestaurant.Models.Feedback
+
+@{
+    ViewData["Title"] = "Edit Feedback";
+
+    Layout = "_HomeLayout";
+}
+
+<div class="container mt-4">
+    <h3>Edit Feedback</h3>
+
+    <form asp-action="Edit" method="post">
+        <input type="hidden" asp-for="FeedbackId" />
+
+        <div class="mb-3">
+            <label>Name</label>
+            <input asp-for="CustomerName" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Rating</label>
+            <input asp-for="Rating" type="number" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label>Comments</label>
+            <textarea asp-for="Comments" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Status</label>
+            <select asp-for="Status" class="form-control">
+                <option>Pending</option>
+                <option>Reviewed</option>
+            </select>
+        </div>
+
+        <button class="btn btn-primary">Update</button>
+        <a asp-action="Index" class="btn btn-secondary">Back</a>
+    </form>
+</div>

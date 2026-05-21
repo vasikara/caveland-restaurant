@@ -1,0 +1,14 @@
+﻿@model CavelandRestaurant.Models.Order
+
+<h2>Order Details</h2>
+
+<table class="table table-bordered">
+    <tr><th>Customer</th><td>@Model.CustomerName</td></tr>
+    <tr><th>Phone</th><td>@Model.Phone</td></tr>
+    <tr><th>Order Date</th><td>@Model.OrderDate</td></tr>
+    <tr><th>Total Amount</th><td>₹ @Model.TotalAmount</td></tr>
+    <tr><th>Payment Status</th><td>@Model.PaymentStatus</td></tr>
+    <tr><th>Order Status</th><td>@Model.OrderStatus</td></tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

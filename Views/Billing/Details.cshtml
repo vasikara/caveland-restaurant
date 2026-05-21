@@ -1,0 +1,17 @@
+﻿@model CavelandRestaurant.Models.Billing
+
+@{
+    ViewData["Title"] = "Bill Details"; 
+}
+
+<h2>Bill Details</h2>
+
+<table class="table table-bordered">
+    <tr><th>Customer</th><td>@Model.CustomerName</td></tr>
+    <tr><th>Total</th><td>@Model.TotalAmount</td></tr>
+    <tr><th>Tax</th><td>@Model.Tax</td></tr>
+    <tr><th>Grand Total</th><td>@Model.GrandTotal</td></tr>
+    <tr><th>Status</th><td>@Model.PaymentStatus</td></tr>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Back</a>

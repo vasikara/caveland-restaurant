@@ -1,0 +1,34 @@
+﻿@model List<CavelandRestaurant.Models.Reports.ReservationReport>
+
+    @{
+    ViewData["Title"] = "Reservations";
+
+    Layout = "_HomeLayout";
+
+}
+
+<h2 class="mb-3">Reservation Report</h2>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Reservation Id</th>
+            <th>Customer</th>
+            <th>Table</th>
+            <th>Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ReservationId</td>
+                <td>@item.CustomerName</td>
+                <td>@item.TableNumber</td>
+                <td>@item.ReservationDate.ToShortDateString()</td>
+                <td>@item.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

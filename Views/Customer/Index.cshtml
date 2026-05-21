@@ -1,0 +1,35 @@
+﻿@model IEnumerable<CavelandRestaurant.Models.Customer>
+@{
+    ViewData["Title"] = "Index Customer";
+
+    Layout = "~/Views/Shared/_HomeLayout.cshtml";
+}
+
+<h2>Customer List</h2>
+
+<a asp-action="Create" class="btn btn-success mb-2">Add Customer</a>
+
+<table class="table table-bordered table-striped">
+    <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Phone</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.FullName</td>
+            <td>@item.Email</td>
+            <td>@item.Phone</td>
+            <td>@item.Status</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.CustomerId" class="btn btn-sm btn-primary">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.CustomerId" class="btn btn-sm btn-info">Details</a>
+                <a asp-action="Delete" asp-route-id="@item.CustomerId" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

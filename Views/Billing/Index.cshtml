@@ -1,0 +1,45 @@
+﻿@model IEnumerable<CavelandRestaurant.Models.Billing>
+
+@{
+    ViewData["Title"] = "Bill";
+
+    Layout = "_HomeLayout";
+}
+
+<h2>Billing List</h2>
+
+<div class="text-center mb-4">
+    <a asp-action="Create" class="btn btn-success btn-sm px-3 mb-3">Create Bill</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Bill ID</th>
+            <th>Customer</th>
+            <th>Total</th>
+            <th>Tax</th>
+            <th>Grand Total</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.BillId</td>
+                <td>@item.CustomerName</td>
+                <td>@item.TotalAmount</td>
+                <td>@item.Tax</td>
+                <td>@item.GrandTotal</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.BillId" class="btn btn-info btn-sm">Details</a>
+                    <br />
+                    <a asp-action="Edit" asp-route-id="@item.BillId" class="btn btn-warning btn-sm">Edit</a>
+                    <br />
+                    <a asp-action="Delete" asp-route-id="@item.BillId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
